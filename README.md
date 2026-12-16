@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# world_heritage_app
 
-## Getting Started
+世界遺産検定1級を想定した4択の練習問題を、AI がその場で作る Web アプリの試作です。地域を選ぶと、問題、解答、登録年や登録基準などの解説、写真が表示されます。
 
-First, run the development server:
+作った過程は Qiita の記事「[Vercel AI SDKで世界遺産検定のWEBアプリを作った](https://qiita.com/Haradasn/items/7f8ebf3dbe7ac9f5f905)」に書いています。
+
+> 2023年11月に作ったもので、今は更新していません。問題と解説は AI が作るため、誤りを含むことがあります。
+
+## 技術
+
+Next.js / TypeScript / Vercel AI SDK / OpenAI API / Google Custom Search API（写真の検索）/ Tailwind CSS・daisyUI
+
+## 動かし方
+
+`.env.local` に次の値を設定します。
+
+| 名前 | 内容 |
+| --- | --- |
+| `OPENAI_API_KEY` | OpenAI の API キー |
+| `NEXT_PUBLIC_GOOGLE_API_KEY` | Google Custom Search の API キー |
+| `GOOGLE_API_CX_KEY` | 検索エンジンの ID |
+| `NEXT_PUBLIC_SITE_URL` | サイトの URL（手元では `http://localhost:3000`） |
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
